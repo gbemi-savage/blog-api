@@ -1,0 +1,412 @@
+.ambient-scene {
+  --scene-strength: 1;
+  --pointer-x: 68vw;
+  --pointer-y: 42vh;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  contain: strict;
+  background: #070a16;
+}
+
+.ambient-scene--auth { --scene-strength: .78; }
+.ambient-scene--workspace { --scene-strength: .58; }
+.ambient-scene--article { --scene-strength: .88; }
+
+.ambient-atmosphere,
+.ambient-wash,
+.ambient-grid,
+.ambient-haze,
+.ambient-beam,
+.ambient-observatory,
+.ambient-stars,
+.ambient-scanline,
+.ambient-grain,
+.ambient-vignette {
+  position: absolute;
+  pointer-events: none;
+}
+
+.ambient-atmosphere {
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 68% 42%, rgb(33 54 112 / 28%), transparent 48%),
+    radial-gradient(ellipse at 10% 12%, rgb(55 36 113 / 25%), transparent 42%),
+    radial-gradient(ellipse at 82% 94%, rgb(12 92 126 / 18%), transparent 43%),
+    linear-gradient(132deg, #090b1b 0%, #080c19 46%, #07101d 100%);
+}
+
+.ambient-wash {
+  inset: -32%;
+  opacity: calc(.62 * var(--scene-strength));
+  background:
+    conic-gradient(from 28deg at 54% 46%,
+      transparent 0deg,
+      rgb(95 75 218 / 13%) 44deg,
+      transparent 98deg,
+      rgb(23 158 193 / 12%) 166deg,
+      transparent 222deg,
+      rgb(176 75 174 / 9%) 294deg,
+      transparent 360deg);
+  filter: blur(70px);
+  animation: atmosphere-drift 52s ease-in-out infinite alternate;
+}
+
+.ambient-grid {
+  inset: 22% -25% -52%;
+  opacity: calc(.2 * var(--scene-strength));
+  transform: perspective(580px) rotateX(62deg) scale(1.45);
+  transform-origin: center top;
+  background-image:
+    linear-gradient(rgb(112 139 224 / 19%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(112 139 224 / 19%) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 70%, transparent);
+  animation: grid-drift 34s linear infinite;
+}
+
+.ambient-haze {
+  width: min(52vw, 760px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(clamp(48px, 8vw, 110px));
+  opacity: calc(.27 * var(--scene-strength));
+  will-change: transform;
+}
+
+.ambient-haze--violet {
+  top: -34%;
+  left: -18%;
+  background: radial-gradient(circle, rgb(116 89 255 / 68%), transparent 69%);
+  animation: haze-drift-one 38s ease-in-out infinite alternate;
+}
+
+.ambient-haze--cyan {
+  top: 14%;
+  right: -30%;
+  background: radial-gradient(circle, rgb(22 174 205 / 55%), transparent 70%);
+  animation: haze-drift-two 46s ease-in-out infinite alternate;
+}
+
+.ambient-haze--blue {
+  bottom: -62%;
+  left: 24%;
+  background: radial-gradient(circle, rgb(83 74 203 / 58%), transparent 69%);
+  animation: haze-drift-three 54s ease-in-out infinite alternate;
+}
+
+.ambient-beam {
+  top: -30%;
+  width: 1px;
+  height: 165%;
+  opacity: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgb(127 130 255 / 0%),
+    rgb(127 130 255 / 44%),
+    rgb(77 215 235 / 26%),
+    transparent
+  );
+  box-shadow: 0 0 16px rgb(92 136 255 / 24%);
+  transform: rotate(28deg);
+}
+
+.ambient-beam--one {
+  left: 28%;
+  animation: beam-sweep 23s ease-in-out 2s infinite;
+}
+
+.ambient-beam--two {
+  right: 24%;
+  background: linear-gradient(to bottom, transparent, rgb(84 216 242 / 35%), transparent);
+  animation: beam-sweep 31s ease-in-out 11s infinite reverse;
+}
+
+.ambient-observatory {
+  top: 48%;
+  left: 66%;
+  width: min(82vw, 1040px);
+  aspect-ratio: 1.28;
+  transform: translate(-50%, -50%);
+  transform-style: preserve-3d;
+  opacity: var(--scene-strength);
+}
+
+.ambient-core,
+.ambient-ring,
+.ambient-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+}
+
+.ambient-core {
+  width: 42%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background:
+    radial-gradient(circle, rgb(102 157 255 / 16%) 0 1%, transparent 36%),
+    radial-gradient(circle, rgb(73 105 228 / 12%), transparent 68%);
+  box-shadow: 0 0 90px rgb(69 100 231 / 11%);
+  animation: core-breathe 12s ease-in-out infinite alternate;
+}
+
+.ambient-ring {
+  transform: translate(-50%, -50%);
+  border: 1px solid rgb(151 169 255 / 27%);
+  box-shadow: inset 0 0 18px rgb(79 97 202 / 5%), 0 0 18px rgb(79 97 202 / 5%);
+}
+
+.ambient-ring--inner {
+  width: 30%;
+  aspect-ratio: 1;
+  border-color: rgb(105 195 248 / 34%);
+  animation: ring-breathe 15s ease-in-out infinite;
+}
+
+.ambient-ring--outer {
+  width: 53%;
+  aspect-ratio: 1;
+  border-style: dashed;
+  border-color: rgb(159 140 248 / 27%);
+  animation: ring-breathe 22s ease-in-out -7s infinite reverse;
+}
+
+.ambient-orbit {
+  border: 1px solid rgb(150 165 245 / 25%);
+  transform-style: preserve-3d;
+}
+
+.ambient-orbit--outer {
+  width: 82%;
+  height: 82%;
+  animation: orbit-turn 92s linear infinite;
+}
+
+.ambient-orbit--tilted {
+  width: 100%;
+  height: 50%;
+  border-color: rgb(85 203 232 / 31%);
+  transform: translate(-50%, -50%) rotateX(68deg) rotateZ(-24deg);
+  animation: orbit-tilt 74s linear infinite;
+}
+
+.ambient-orbit--vertical {
+  width: 62%;
+  height: 100%;
+  border-color: rgb(185 128 238 / 24%);
+  transform: translate(-50%, -50%) rotateY(64deg) rotateZ(27deg);
+  animation: orbit-vertical 108s linear infinite;
+}
+
+.ambient-orbit__node {
+  position: absolute;
+  top: 13%;
+  left: 17%;
+  width: 7px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #aaa5ff;
+  box-shadow: 0 0 9px 3px rgb(132 124 255 / 48%), 0 0 28px 8px rgb(108 88 232 / 18%);
+}
+
+.ambient-orbit__node--cyan {
+  top: 50%;
+  left: auto;
+  right: 9%;
+  background: #75e3ef;
+  box-shadow: 0 0 10px 3px rgb(88 218 237 / 45%), 0 0 30px 8px rgb(45 168 209 / 17%);
+}
+
+.ambient-orbit__node--violet {
+  top: auto;
+  left: 20%;
+  bottom: 13%;
+  width: 5px;
+  background: #d095ff;
+  box-shadow: 0 0 12px 4px rgb(198 113 255 / 42%);
+}
+
+.ambient-architecture {
+  position: absolute;
+  inset: 6% 8%;
+  width: 84%;
+  height: 88%;
+  overflow: visible;
+  opacity: .55;
+  stroke: rgb(130 171 246 / 34%);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  animation: architecture-glint 17s ease-in-out infinite alternate;
+}
+
+.ambient-architecture circle {
+  stroke: rgb(120 195 231 / 31%);
+  stroke-dasharray: 2 7;
+}
+
+.ambient-intersection {
+  position: absolute;
+  width: 4px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #a9c5ff;
+  box-shadow: 0 0 7px 2px rgb(126 172 255 / 65%), 0 0 22px 6px rgb(92 117 255 / 23%);
+  animation: intersection-flare 7s ease-in-out infinite;
+}
+
+.ambient-intersection--one { top: 18%; left: 50%; }
+.ambient-intersection--two { top: 50%; left: 10%; animation-delay: -2.6s; }
+.ambient-intersection--three { top: 82%; right: 18%; animation-delay: -4.8s; }
+
+.ambient-stars {
+  inset: 0;
+  opacity: calc(.7 * var(--scene-strength));
+}
+
+.ambient-stars span {
+  position: absolute;
+  top: var(--star-y);
+  left: var(--star-x);
+  width: var(--star-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(177 197 255 / 76%);
+  box-shadow: 0 0 9px 2px rgb(127 156 255 / 30%);
+  animation: star-twinkle var(--star-duration) ease-in-out var(--star-delay) infinite;
+}
+
+.ambient-stars span:nth-child(5n) {
+  background: rgb(104 224 238 / 85%);
+  box-shadow: 0 0 10px 2px rgb(75 203 235 / 35%);
+}
+
+.ambient-scanline {
+  top: -18%;
+  left: 0;
+  width: 100%;
+  height: 42vh;
+  opacity: .14;
+  background: linear-gradient(to bottom, transparent, rgb(132 170 255 / 13%), transparent);
+  animation: scan-traverse 32s linear infinite;
+}
+
+.ambient-grain {
+  inset: 0;
+  opacity: .075;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+
+.ambient-vignette {
+  inset: 0;
+  background:
+    radial-gradient(ellipse at var(--pointer-x) var(--pointer-y), rgb(65 97 174 / 8%), transparent 32%),
+    linear-gradient(90deg, rgb(5 8 19 / 20%), transparent 32%, transparent 74%, rgb(5 8 19 / 24%)),
+    radial-gradient(ellipse at center, transparent 35%, rgb(3 5 14 / 54%) 100%);
+}
+
+.ambient-scene--home .ambient-observatory { left: 70%; top: 49%; }
+.ambient-scene--auth .ambient-observatory { left: 76%; opacity: .72; }
+.ambient-scene--workspace .ambient-observatory { left: 82%; opacity: .55; }
+.ambient-scene--article .ambient-observatory { left: 74%; top: 42%; }
+
+@keyframes atmosphere-drift {
+  from { transform: translate3d(-2%, -1%, 0) rotate(-5deg) scale(1); }
+  to { transform: translate3d(3%, 2%, 0) rotate(8deg) scale(1.08); }
+}
+
+@keyframes grid-drift {
+  to { background-position: 0 64px, 64px 0; }
+}
+
+@keyframes haze-drift-one {
+  to { transform: translate3d(13vw, 9vh, 0) scale(1.12); }
+}
+
+@keyframes haze-drift-two {
+  to { transform: translate3d(-10vw, 12vh, 0) scale(.9); }
+}
+
+@keyframes haze-drift-three {
+  to { transform: translate3d(9vw, -10vh, 0) scale(1.14); }
+}
+
+@keyframes beam-sweep {
+  0%, 100% { opacity: 0; transform: translateX(-24px) rotate(28deg); }
+  45%, 55% { opacity: .7; }
+  50% { transform: translateX(24px) rotate(28deg); }
+}
+
+@keyframes core-breathe {
+  to { transform: translate(-50%, -50%) scale(1.12); opacity: .68; }
+}
+
+@keyframes ring-breathe {
+  0%, 100% { opacity: .38; }
+  50% { opacity: .9; }
+}
+
+@keyframes orbit-turn {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes orbit-tilt {
+  from { transform: translate(-50%, -50%) rotateX(68deg) rotateZ(-24deg); }
+  to { transform: translate(-50%, -50%) rotateX(68deg) rotateZ(336deg); }
+}
+
+@keyframes orbit-vertical {
+  from { transform: translate(-50%, -50%) rotateY(64deg) rotateZ(27deg); }
+  to { transform: translate(-50%, -50%) rotateY(64deg) rotateZ(-333deg); }
+}
+
+@keyframes architecture-glint {
+  from { opacity: .22; }
+  to { opacity: .48; }
+}
+
+@keyframes intersection-flare {
+  0%, 100% { opacity: .45; transform: scale(.75); }
+  50% { opacity: 1; transform: scale(1.35); }
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: .22; transform: scale(.65); }
+  48% { opacity: .8; transform: scale(1); }
+}
+
+@keyframes scan-traverse {
+  to { transform: translateY(150vh); }
+}
+
+@media (max-width: 700px) {
+  .ambient-grid {
+    inset: 32% -40% -36%;
+    background-size: 46px 46px;
+    opacity: calc(.11 * var(--scene-strength));
+  }
+
+  .ambient-haze { width: 76vw; filter: blur(58px); }
+  .ambient-observatory { width: 118vw; left: 72%; top: 48%; opacity: .74; }
+  .ambient-scene--auth .ambient-observatory { left: 88%; }
+  .ambient-scene--workspace .ambient-observatory { left: 96%; }
+  .ambient-stars span:nth-child(n + 17) { display: none; }
+  .ambient-beam--two { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-scene *,
+  .ambient-scene *::before,
+  .ambient-scene *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .ambient-stars span { opacity: .4; }
+}

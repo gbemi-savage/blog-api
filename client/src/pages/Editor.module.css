@@ -1,0 +1,187 @@
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 48px 0 24px;
+  gap: 16px;
+}
+
+.top h1 {
+  margin: 8px 0;
+  font-size: 2.4rem;
+}
+
+.top a {
+  color: #5546d8;
+  text-decoration: none;
+}
+
+.editor {
+  color: #25253a;
+  background: rgb(250 250 255 / 96%);
+  border: 1px solid rgb(191 194 230 / 38%);
+  border-radius: 14px;
+  padding: 26px;
+  display: grid;
+  gap: 20px;
+  box-shadow: 0 18px 55px rgb(2 5 18 / 18%);
+}
+
+.editor > label {
+  display: grid;
+  gap: 9px;
+  font-weight: 700;
+}
+
+.editor input:not([type="file"]) {
+  font-size: 1.35rem;
+  padding: 15px;
+}
+
+.editor textarea {
+  min-height: 360px;
+  resize: vertical;
+  line-height: 1.8;
+}
+
+.attachments {
+  display: grid;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid #e8e8ed;
+  border-radius: 10px;
+}
+
+.attachments h2 {
+  font-size: 1.15rem;
+  margin: 0 0 6px;
+}
+
+.attachments p {
+  color: #77778a;
+  font-size: .9rem;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.filePicker {
+  justify-self: start;
+  display: inline-flex;
+  padding: 10px 15px;
+  border-radius: 8px;
+  background: #f1efff;
+  color: #5546d8;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filePicker input {
+  display: none;
+}
+
+.fileItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #e8e8ed;
+  border-radius: 8px;
+  min-width: 0;
+}
+
+.fileItem > div:first-child {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.fileItem strong {
+  overflow-wrap: anywhere;
+}
+
+.fileItem span {
+  color: #77778a;
+  font-size: .82rem;
+}
+
+.fileActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.fileActions a {
+  color: #5546d8;
+  text-decoration: none;
+}
+
+.fileItem button {
+  border: 0;
+  background: transparent;
+  color: #b42318;
+  cursor: pointer;
+}
+
+.emptyFiles {
+  padding: 10px 0;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  color: #77778a;
+}
+
+.footer div {
+  display: flex;
+  gap: 10px;
+}
+
+.footer button {
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+}
+
+.footer button:disabled,
+.fileItem button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.footer .publish {
+  color: white;
+  background: #5546d8;
+  border-color: #5546d8;
+}
+
+@media (max-width: 550px) {
+  .top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .footer div button {
+    flex: 1;
+  }
+
+  .fileItem {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .fileActions {
+    flex-wrap: wrap;
+  }
+}

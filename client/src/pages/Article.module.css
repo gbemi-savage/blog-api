@@ -1,0 +1,113 @@
+.article {
+  max-width: 760px;
+  margin: 55px auto;
+}
+
+.back {
+  display: inline-block;
+  color: #b4aaff;
+  text-decoration: none;
+  margin-bottom: 35px;
+}
+
+.article h1 {
+  font-size: clamp(2.3rem, 6vw, 4rem);
+  line-height: 1.1;
+  letter-spacing: -.04em;
+  margin: 12px 0;
+}
+
+.byline {
+  color: #aeb8d0;
+  margin-bottom: 38px;
+}
+
+.content {
+  white-space: pre-wrap;
+  line-height: 1.9;
+  font-size: 1.08rem;
+  overflow-wrap: anywhere;
+}
+
+.attachments {
+  margin-top: 45px;
+  padding-top: 24px;
+  border-top: 1px solid rgb(168 181 222 / 20%);
+}
+
+.attachments h2 {
+  font-size: 1.35rem;
+  margin-bottom: 16px;
+}
+
+.attachment {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgb(168 181 222 / 16%);
+}
+
+.attachment > div {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+
+.attachment strong {
+  overflow-wrap: anywhere;
+}
+
+.attachment span {
+  color: #aeb8d0;
+  font-size: .85rem;
+}
+
+.attachment a {
+  color: #b4aaff;
+  text-decoration: none;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.comments {
+  max-width: 760px;
+  margin: 60px auto;
+}
+
+.comments form {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0 30px;
+}
+
+.comments button {
+  justify-self: start;
+}
+
+.comments a {
+  color: #b4aaff;
+}
+
+.comment {
+  border-top: 1px solid rgb(168 181 222 / 16%);
+  padding: 18px 0;
+}
+
+.comment p {
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+
+.comment time {
+  color: #aeb8d0;
+  font-size: .82rem;
+}
+
+@media (max-width: 550px) {
+  .attachment {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

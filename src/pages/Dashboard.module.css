@@ -1,0 +1,172 @@
+﻿.container {
+  max-width: 1000px;
+  margin: 55px auto;
+  padding: 0 24px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 35px;
+  border-bottom: 1px solid var(--border);
+}
+
+.header h1 {
+  font-size: 2.3rem;
+  letter-spacing: -1px;
+}
+
+.header p:not(.eyebrow) {
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.createButton {
+  background: var(--accent);
+  color: white;
+  padding: 13px 18px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 30px 0 45px;
+}
+
+.stat {
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.stat span,
+.stat strong {
+  display: block;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.stat strong {
+  margin-top: 10px;
+  font-size: 1.8rem;
+}
+
+.postsSection h2 {
+  margin-bottom: 20px;
+}
+
+.post {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 0;
+  border-top: 1px solid var(--border);
+}
+
+.postInfo h3 {
+  font-size: 1.05rem;
+}
+
+.postInfo p {
+  margin: 7px 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.published,
+.draft {
+  display: inline-block;
+  font-size: 0.75rem;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: #e7f3e9;
+  color: #28663a;
+}
+
+.draft {
+  background: #f5eddf;
+  color: #87612d;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.actions a,
+.actions button {
+  border: none;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.actions button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.actions .deleteButton {
+  color: #b33c32;
+}
+
+.empty {
+  padding: 45px 20px;
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+}
+
+.empty p {
+  margin: 12px 0;
+  color: var(--muted);
+}
+
+.empty a {
+  color: var(--accent);
+}
+
+.error {
+  color: #c0392b;
+}
+
+@media (max-width: 700px) {
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .stats {
+    gap: 8px;
+  }
+
+  .stat {
+    padding: 12px;
+  }
+
+  .post {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

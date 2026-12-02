@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+**/dist/
+build/
+coverage/
+
+# Prisma generated files
+/src/generated/prisma
+
+# Logs
+*.log
+npm-debug.log*
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+
+# Local backups
+backups/
+client/backups/
+client/backup-ambient-animation-*/
+
+# AI coding-tool reference files
+.agents/
+.claude/
+.windsurf/
+
+# Temporary scripts and old source copies
+Install-Ambient-Animation.ps1
+client/Install-Ambient-Animation.ps1
+test-db.js
+prisma/schema.before-attachment-fix.prisma
+src/app.before-attachment-fix.js

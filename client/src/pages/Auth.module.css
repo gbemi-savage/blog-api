@@ -1,0 +1,9 @@
+﻿.wrapper { min-height: 70vh; display: grid; place-items: center; padding: 45px 16px; }
+.form { width: min(100%, 440px); color: #25253a; background: rgb(250 250 255 / 96%); border: 1px solid rgb(191 194 230 / 45%); border-radius: 15px; padding: 34px; display: grid; gap: 17px; box-shadow: 0 24px 90px rgb(2 5 18 / 32%); }
+.form h1 { margin: 0; font-size: 2rem; }
+.form > p { color: #747488; margin: 0; }
+.eyebrow { color: #6253dc !important; font-weight: 800; letter-spacing: .12em; font-size: .8rem; }
+.form label { display: grid; gap: 7px; font-weight: 650; }
+.form button { background: #5546d8; color: white; border: 0; border-radius: 8px; padding: 12px; font: inherit; cursor: pointer; }
+.switch { text-align: center; font-size: .9rem; }
+.switch a { color: #5546d8; }
